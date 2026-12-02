@@ -5,14 +5,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
     title: "Services | Machive — Websites, Dashboards, Automation & Software",
     description:
-        "Machive helps growing businesses worldwide improve lead generation, operations, and internal workflows with websites, dashboards, automation, and business software.",
+        "Machive builds workflow automation, dashboards, websites and business software for growing businesses, plus Frappe development and AI-assisted engineering setup for software teams.",
     alternates: {
         canonical: "https://machive.in/services",
     },
     openGraph: {
         title: "Services | Machive — Websites, Dashboards, Automation & Software",
         description:
-            "Lead-generation websites, dashboards, automation, and business software built end-to-end by a senior engineer.",
+            "Automation, dashboards, websites, Frappe development and AI-assisted engineering, built end-to-end by a senior engineer.",
     },
 };
 
@@ -83,9 +83,39 @@ const fitExamples = [
         title: "What we build around",
         points: [
             "Websites, CRMs, spreadsheets, Slack, email",
+            "Frappe and ERPNext systems you already run",
             "Existing tools your team already uses",
             "Operator workflows that need one clean surface",
             "Business problems that need a practical scoped build",
+        ],
+    },
+];
+
+// Offers for software teams rather than business owners: development
+// capacity on Frappe, and setting up AI-assisted engineering in a team's repos.
+const teamServices = [
+    {
+        note: "For ERPNext partners and in-house teams",
+        title: "Frappe Development",
+        description:
+            "Development capacity for teams that already run Frappe or ERPNext and know what they need built. You own the business process and the client relationship; I build the technical part to your spec.",
+        bullets: [
+            "Custom Frappe apps and DocTypes",
+            "Server-side logic, workflows and reports",
+            "REST APIs and integrations with other systems",
+            "Deployment, upgrades and debugging",
+        ],
+    },
+    {
+        note: "For small software teams",
+        title: "AI-Assisted Engineering Setup",
+        description:
+            "I set up Claude Code inside your own repositories with the same lifecycle I use every day: written specs, review gates, tests and multi-session workflows, so the team ships faster without losing control of the code.",
+        bullets: [
+            "Project skills, commands and hooks for your codebase",
+            "Environment and permissions setup",
+            "Spec, review and test gates before merge",
+            "Hands-on sessions with your developers",
         ],
     },
 ];
@@ -121,7 +151,7 @@ export default function ServicesPage() {
         <div className="flex w-full flex-col items-center">
             <PageIntro
                 title="Build the right website, dashboard, automation, or software system."
-                lead="Machive helps growing businesses worldwide improve lead generation, operations, and internal workflows with websites, dashboards, automation, and business software — all owned end-to-end by a senior engineer."
+                lead="Machive helps growing businesses take manual work out of operations with automation, dashboards, websites and business software. Software teams hire Machive for Frappe development and for setting up AI-assisted engineering. A senior engineer owns every project end to end."
             >
                 <PrimaryLink href="/contact">Request a Discovery Call</PrimaryLink>
                 <TextLink href="/portfolio">Explore Deliverables</TextLink>
@@ -203,6 +233,56 @@ export default function ServicesPage() {
                         </li>
                     ))}
                 </ol>
+            </section>
+
+            <section
+                aria-labelledby="teams-title"
+                className="w-full border-t border-ink bg-pad-deep"
+            >
+                <div className="mx-auto w-full max-w-[1440px] px-6 py-18 md:py-24 lg:px-20">
+                    <div className="flex flex-col gap-6 md:max-w-[44rem]">
+                        <h2
+                            id="teams-title"
+                            className="text-3xl leading-tight font-bold tracking-[-0.015em] text-ink [font-stretch:85%] text-balance md:text-4xl"
+                        >
+                            For software teams
+                        </h2>
+                        <p className="text-lg leading-relaxed text-ink-soft text-pretty">
+                            Some teams already have the business process and
+                            need engineering capacity, or want their developers
+                            to work well with AI coding tools. These two offers
+                            are for them.
+                        </p>
+                    </div>
+
+                    <ol className="mt-12 border-t border-ink">
+                        {teamServices.map((section) => (
+                            <li
+                                key={section.title}
+                                className="grid grid-cols-1 gap-x-12 gap-y-4 border-b border-rule py-6 md:grid-cols-[14rem_1fr] lg:grid-cols-12"
+                            >
+                                <div className="flex flex-col gap-2 lg:col-span-4">
+                                    <h3 className="text-xl font-semibold text-ink text-balance md:text-2xl">
+                                        {section.title}
+                                    </h3>
+                                    <p className="text-sm text-ink-soft">
+                                        {section.note}
+                                    </p>
+                                </div>
+                                <div className="flex max-w-[42rem] flex-col gap-4 lg:col-span-8">
+                                    <p className="max-w-[65ch] text-base leading-relaxed text-ink-soft text-pretty">
+                                        {section.description}
+                                    </p>
+                                    <ul className="list-disc space-y-1 pl-5 text-base leading-relaxed text-ink-soft marker:text-ink">
+                                        {section.bullets.map((bullet) => (
+                                            <li key={bullet}>{bullet}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
             </section>
 
             <section
