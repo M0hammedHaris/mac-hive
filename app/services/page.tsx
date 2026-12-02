@@ -20,6 +20,7 @@ const serviceSections = [
     {
         note: "Start here",
         title: "Lead-Generation Websites",
+        price: "$2,000",
         description:
             "For businesses that need a stronger website, better mobile experience, clearer proof, and a cleaner path for leads to request quotes or get in touch.",
         bullets: [
@@ -31,9 +32,10 @@ const serviceSections = [
     },
     {
         note: "Fastest win",
-        title: "Automation & Implementation",
+        title: "Workflow Automation",
+        price: "$1,500",
         description:
-            "Focused delivery for repetitive operational work. We connect tools, clean up routing, automate reminders, improve reporting, and reduce manual follow-up.",
+            "Focused delivery for repetitive operational work. We connect tools, clean up routing, automate reminders, improve reporting, and reduce manual follow-up. One workflow from $1,500; a full automation system across several workflows from $3,000.",
         bullets: [
             "Reporting automation",
             "Routing and reminder flows",
@@ -44,6 +46,7 @@ const serviceSections = [
     {
         note: "Operator leverage",
         title: "Dashboards & Internal Tools",
+        price: "$4,000",
         description:
             "When teams need one clear screen to work from, we build admin panels, dashboards, onboarding systems, approval flows, and internal consoles around how the team actually works.",
         bullets: [
@@ -56,6 +59,7 @@ const serviceSections = [
     {
         note: "Product delivery",
         title: "Business Software & SaaS MVPs",
+        price: "$6,000",
         description:
             "For founders and teams who need a scoped product or internal business system built directly, with clear milestones and practical delivery.",
         bullets: [
@@ -186,12 +190,18 @@ export default function ServicesPage() {
                                 <h3 className="text-xl font-semibold text-ink text-balance md:text-2xl">
                                     {section.title}
                                 </h3>
+                                <p className="text-ink">
+                                    <span className="text-sm text-ink-soft">from </span>
+                                    <span className="font-mono text-xl font-semibold tabular-nums">
+                                        {section.price}
+                                    </span>
+                                </p>
                                 <p className="text-sm text-ink-soft">
                                     {section.note}
                                 </p>
                             </div>
                             <div className="flex max-w-[42rem] flex-col gap-4 lg:col-span-8">
-                                <p className="text-base leading-relaxed text-ink-soft text-pretty">
+                                <p className="max-w-[65ch] text-base leading-relaxed text-ink-soft text-pretty">
                                     {section.description}
                                 </p>
                                 <ul className="list-disc space-y-1 pl-5 text-base leading-relaxed text-ink-soft marker:text-ink">

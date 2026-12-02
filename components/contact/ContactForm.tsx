@@ -156,6 +156,9 @@ export default function ContactForm() {
                                             )}
                                         >
                                             <option value="">Select budget</option>
+                                            <option value="Under $2,000">
+                                                Under $2,000 (audit, scoping or one workflow)
+                                            </option>
                                             <option value="$2,000 - $3,000">
                                                 $2,000 - $3,000
                                             </option>

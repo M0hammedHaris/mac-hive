@@ -11,9 +11,9 @@ const offers = [
         example: "one follow-up list for every lead, with reminders.",
     },
     {
-        name: "Internal Automation",
-        price: "$3,000",
-        fixes: "A focused system that takes repeated work off your team: routing, reminders, follow-ups, reports, exports or admin tasks.",
+        name: "Workflow Automation",
+        price: "$1,500",
+        fixes: "Takes repeated work off your team: routing, reminders, follow-ups, reports, exports or admin tasks. One workflow from $1,500; a full automation system across several workflows from $3,000.",
         example: "weekly reports without manual exports or spreadsheet cleanup.",
     },
     {
@@ -85,7 +85,7 @@ export function OfferSection() {
                             </p>
                         </div>
                         <div className="flex max-w-[42rem] flex-col gap-2 lg:col-span-8">
-                            <p className="text-base leading-relaxed text-ink-soft text-pretty">
+                            <p className="max-w-[65ch] text-base leading-relaxed text-ink-soft text-pretty">
                                 {offer.fixes}
                             </p>
                             <p className="text-sm leading-relaxed text-ink-soft text-pretty">
@@ -98,9 +98,14 @@ export function OfferSection() {
             </ol>
 
             <div className="mt-12 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-                <p className="max-w-[40rem] text-base leading-relaxed text-ink-soft text-pretty">
+                <p className="max-w-[34rem] text-base leading-relaxed text-ink-soft text-pretty">
                     After a discovery call, you get a written quote before any
-                    work starts.
+                    work starts. Not sure of the scope yet? Start with a{" "}
+                    <span className="font-semibold text-ink">
+                        3-day scoping sprint for $750
+                    </span>
+                    : user flows, data model, a clickable prototype and a fixed
+                    quote.
                 </p>
                 <Link
                     href="/contact"
