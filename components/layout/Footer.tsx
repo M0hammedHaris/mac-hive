@@ -45,6 +45,11 @@ export function Footer() {
                             </Link>
                         </li>
                         <li>
+                            <Link href="/ai-engineering" className={linkClass}>
+                                AI Engineering Setup
+                            </Link>
+                        </li>
+                        <li>
                             <Link href="/privacy" className={linkClass}>
                                 Privacy
                             </Link>

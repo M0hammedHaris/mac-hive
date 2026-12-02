@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 // Each offer: what it fixes, then one short example of a real build.
+// An offer with an href has its own page; its name links there.
 const offers = [
     {
         name: "Lead-Generation Website",
@@ -26,6 +27,13 @@ const offers = [
         price: "$6,000",
         fixes: "A first working version of your product or business tool, ready for real use, without building too much too early.",
         example: "an onboarding tracker with reminders, in place of docs, emails and checklists.",
+    },
+    {
+        name: "AI Engineering Setup",
+        price: "$500",
+        href: "/ai-engineering",
+        fixes: "For software teams: Claude Code set up in your repositories with shared rules, guard-rail hooks, a review agent and CI checks, so AI-written code stays reviewable.",
+        example: "a 48-hour audit of one repository, then a one-week setup and team training.",
     },
 ];
 
@@ -58,7 +66,16 @@ export function OfferSection() {
                     >
                         <div className="flex items-baseline justify-between gap-6 md:flex-col md:justify-start md:gap-2 lg:col-span-4">
                             <h3 className="text-xl font-semibold text-ink text-balance md:text-2xl">
-                                {offer.name}
+                                {offer.href ? (
+                                    <Link
+                                        href={offer.href}
+                                        className="underline decoration-rule underline-offset-4 transition-colors hover:decoration-ink active:text-pencil"
+                                    >
+                                        {offer.name}
+                                    </Link>
+                                ) : (
+                                    offer.name
+                                )}
                             </h3>
                             <p className="shrink-0 text-ink">
                                 <span className="text-sm text-ink-soft">from </span>
