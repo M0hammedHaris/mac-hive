@@ -2,7 +2,7 @@ const SITE_URL = "https://machive.in";
 const BRAND_NAME = "Machive";
 const FOUNDER_NAME = "Mohammed Haris";
 const DESCRIPTION =
-  "Machive helps growing businesses worldwide improve lead generation, operations, and internal workflows with websites, dashboards, automation, and business software built end-to-end by a senior engineer.";
+  "Machive helps growing businesses take manual work out of operations with workflow automation, dashboards, websites and business software, and helps software teams with Frappe development and AI-assisted engineering setup. Built end-to-end by a senior engineer.";
 
 export function OrganizationSchema() {
   const schema = {
@@ -31,7 +31,7 @@ export function OrganizationSchema() {
       "https://linkedin.com/in/mohammed-haris-k",
       "https://github.com/M0hammedHaris",
     ],
-    areaServed: ["Worldwide"],
+    areaServed: ["United Arab Emirates", "Singapore", "Malaysia", "Worldwide"],
     address: {
       "@type": "PostalAddress",
       addressLocality: "Coimbatore",
@@ -47,6 +47,9 @@ export function OrganizationSchema() {
       "Reporting Dashboards",
       "SaaS MVP Development",
       "Lead Capture Systems",
+      "Frappe Framework",
+      "Frappe Custom App Development",
+      "AI-Assisted Software Engineering",
     ],
     priceRange: "$$-$$$",
   };
@@ -118,6 +121,8 @@ export function PersonSchema() {
       "Business Software",
       "Lead-Generation Websites",
       "Dashboards",
+      "Frappe Framework",
+      "Claude Code",
     ],
   };
 

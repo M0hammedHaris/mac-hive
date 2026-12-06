@@ -43,7 +43,12 @@ or a product studio chasing ideas without buyers.
   support for existing users.
 - Offers on the site today (`components/sections/PricingSection.tsx`): Lead-Generation Website,
   Workflow Automation, Dashboard / Admin System, SaaS MVP / Business Software.
-- Audience is international: neutral, global-standard English.
+- Audience is international: neutral, global-standard English. Outbound focus from Dec 2026:
+  UAE, Singapore and Malaysia (time zones that overlap with India).
+- Offer tracks from Dec 2026 (`app/services/page.tsx`): (A) Frappe development for ERPNext
+  partners and in-house teams, (B) workflow automation and internal tools for SMEs, the site's
+  main buyer, (C) AI-assisted engineering setup (Claude Code) for small software teams, plus MVPs.
+  Frappe is sold as development only: never ERPNext implementation, functional setup or migration.
 
 ## Capabilities and Constraints
 
