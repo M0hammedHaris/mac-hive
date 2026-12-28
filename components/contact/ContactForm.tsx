@@ -51,6 +51,8 @@ export default function ContactForm() {
         submitContactForm,
         initialState,
     );
+    // React resets the form after each submit; refill it from what the server sent back.
+    const v = state.values ?? {};
 
     return (
         <div className="w-full max-w-[1440px] px-6 pt-12 pb-18 md:pb-24 lg:px-20">
@@ -110,6 +112,7 @@ export default function ContactForm() {
                                     <input
                                         id="fullName"
                                         name="fullName"
+                                        defaultValue={v.fullName ?? ""}
                                         type="text"
                                         autoComplete="name"
                                         placeholder="John Doe"
@@ -128,6 +131,7 @@ export default function ContactForm() {
                                     <input
                                         id="email"
                                         name="email"
+                                        defaultValue={v.email ?? ""}
                                         type="email"
                                         autoComplete="email"
                                         placeholder="john@company.com"
@@ -149,6 +153,9 @@ export default function ContactForm() {
                                         <select
                                             id="budgetRange"
                                             name="budgetRange"
+                                            defaultValue={v.budgetRange ?? ""}
+                                            // A select only reads defaultValue when it mounts, so remount it with the sent-back value.
+                                            key={`budgetRange-${v.budgetRange ?? ""}`}
                                             className={`${fieldClass(!!state.errors?.budgetRange)} appearance-none pr-12`}
                                             {...describe(
                                                 "budgetRange",
@@ -190,6 +197,9 @@ export default function ContactForm() {
                                         <select
                                             id="timeline"
                                             name="timeline"
+                                            defaultValue={v.timeline ?? ""}
+                                            // A select only reads defaultValue when it mounts, so remount it with the sent-back value.
+                                            key={`timeline-${v.timeline ?? ""}`}
                                             className={`${fieldClass(!!state.errors?.timeline)} appearance-none pr-12`}
                                             {...describe("timeline", state.errors?.timeline?.[0])}
                                         >
@@ -220,6 +230,7 @@ export default function ContactForm() {
                                 <textarea
                                     id="projectDetails"
                                     name="projectDetails"
+                                    defaultValue={v.projectDetails ?? ""}
                                     rows={5}
                                     placeholder="Tell us what you want to improve: website conversion, lead follow-up, dashboards, automation, internal workflows, or a software build..."
                                     className={`${fieldClass(!!state.errors?.projectDetails)} resize-none`}
@@ -232,6 +243,32 @@ export default function ContactForm() {
                                     id="projectDetails"
                                     message={state.errors?.projectDetails?.[0]}
                                 />
+                            </div>
+                            <div className="flex flex-col gap-2">
+                                <label htmlFor="foundVia" className={labelClass}>
+                                    How did you find us? (optional)
+                                </label>
+                                <div className="relative">
+                                    <select
+                                        id="foundVia"
+                                        name="foundVia"
+                                        defaultValue={v.foundVia ?? ""}
+                                        // A select only reads defaultValue when it mounts, so remount it with the sent-back value.
+                                        key={`foundVia-${v.foundVia ?? ""}`}
+                                        className={`${fieldClass(false)} appearance-none pr-12`}
+                                    >
+                                        <option value="">Choose one</option>
+                                        <option value="LinkedIn">LinkedIn</option>
+                                        <option value="GitHub">GitHub (team kit)</option>
+                                        <option value="Google search">Google search</option>
+                                        <option value="Referral">Someone referred me</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <ChevronDown
+                                        className="pointer-events-none absolute top-1/2 right-4 h-5 w-5 -translate-y-1/2 text-ink"
+                                        aria-hidden="true"
+                                    />
+                                </div>
                             </div>
                             <button
                                 type="submit"

@@ -8,6 +8,7 @@ interface LeadNotificationData {
     budgetRange: string;
     timeline: string;
     projectDetails: string;
+    foundVia: string;
 }
 
 export async function sendLeadNotification(data: LeadNotificationData) {
@@ -53,6 +54,12 @@ export async function sendLeadNotification(data: LeadNotificationData) {
                                 <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0;">
                                     <strong style="color: #64748b; font-size: 12px; text-transform: uppercase;">Timeline</strong><br>
                                     <span style="color: #1e293b; font-size: 16px;">${data.timeline}</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0;">
+                                    <strong style="color: #64748b; font-size: 12px; text-transform: uppercase;">Found us via</strong><br>
+                                    <span style="color: #1e293b; font-size: 16px;">${data.foundVia}</span>
                                 </td>
                             </tr>
                             <tr>
