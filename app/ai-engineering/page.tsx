@@ -107,7 +107,7 @@ const week = [
 const faqs = [
     {
         question: "Can we try it before paying?",
-        answer: "Yes. The base setup is the open-source Claude Code team kit on GitHub (github.com/M0hammedHaris/claude-code-team-kit). Install it on one repository, and book the audit when you want it fitted to your code and your team.",
+        answer: "Yes. The base setup is the open-source Claude Code team kit on GitHub (github.com/M0hammedHaris/claude-code-team-kit). Install it on one repository. The $500 audit then tells you what to fix first, and the Kickstart fits the setup to your code and trains your team.",
     },
     {
         question: "Do we need to switch AI tools?",
@@ -243,8 +243,8 @@ export default function AiEngineeringPage() {
                             >
                                 Claude Code team kit on GitHub
                             </a>
-                            , then book the audit when you want it tuned to your
-                            codebase.
+                            . The audit tells you what to fix first, and the
+                            Kickstart fits it to your codebase.
                         </p>
                     </div>
                     <dl className="border-t border-ink lg:col-span-7">

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
     return (
         <div className="flex w-full flex-col items-center">
-            <PageIntro title="Privacy Policy" meta="Last updated: June 2025" />
+            <PageIntro title="Privacy Policy" meta="Last updated: December 2026" />
 
             <LegalDocument>
                 <LegalSection title="The short version">
@@ -33,7 +33,9 @@ export default function PrivacyPage() {
                 <LegalSection title="What we collect">
                     <p>
                         When you fill out the contact form or send an email, we receive
-                        your name, email address, and any project details you share. That
+                        your name, email address, and any project details you share. If you
+                        answer the optional &quot;How did you find us?&quot; question, we keep
+                        that answer with your enquiry so we know which channels work. That
                         information goes directly to us, nowhere else.
                     </p>
                     <p>
