@@ -8,6 +8,8 @@ export type FormState = {
     success: boolean;
     message: string;
     errors?: Record<string, string[]>;
+    // What the visitor typed, sent back on a failed submit so the form can refill itself.
+    values?: Partial<Record<keyof ContactFormData, string>>;
 };
 
 export async function submitContactForm(
@@ -32,6 +34,7 @@ export async function submitContactForm(
             success: false,
             message: 'Please fix the errors below.',
             errors: validationResult.error.flatten().fieldErrors as Record<string, string[]>,
+            values: { ...rawData, foundVia: rawData.foundVia ?? '' },
         };
     }
 
@@ -68,6 +71,7 @@ export async function submitContactForm(
         return {
             success: false,
             message: 'Something went wrong. Please try again later.',
+            values: { ...rawData, foundVia: rawData.foundVia ?? '' },
         };
     }
 }
