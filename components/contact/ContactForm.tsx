@@ -233,6 +233,29 @@ export default function ContactForm() {
                                     message={state.errors?.projectDetails?.[0]}
                                 />
                             </div>
+                            <div className="flex flex-col gap-2">
+                                <label htmlFor="foundVia" className={labelClass}>
+                                    How did you find us? (optional)
+                                </label>
+                                <div className="relative">
+                                    <select
+                                        id="foundVia"
+                                        name="foundVia"
+                                        className={`${fieldClass(false)} appearance-none pr-12`}
+                                    >
+                                        <option value="">Choose one</option>
+                                        <option value="LinkedIn">LinkedIn</option>
+                                        <option value="GitHub">GitHub (team kit)</option>
+                                        <option value="Google search">Google search</option>
+                                        <option value="Referral">Someone referred me</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <ChevronDown
+                                        className="pointer-events-none absolute top-1/2 right-4 h-5 w-5 -translate-y-1/2 text-ink"
+                                        aria-hidden="true"
+                                    />
+                                </div>
+                            </div>
                             <button
                                 type="submit"
                                 disabled={isPending}

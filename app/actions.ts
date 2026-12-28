@@ -21,6 +21,7 @@ export async function submitContactForm(
         budgetRange: formData.get('budgetRange') as string,
         timeline: formData.get('timeline') as string,
         projectDetails: formData.get('projectDetails') as string,
+        foundVia: (formData.get('foundVia') as ContactFormData['foundVia']) ?? '',
     };
 
     // Validate with Zod
@@ -35,13 +36,17 @@ export async function submitContactForm(
     }
 
     const validData = validationResult.data;
+    // Where the lead heard of us, kept in the existing source column (no migration).
+    const source = validData.foundVia
+        ? `contact_form:${validData.foundVia.toLowerCase().replace(/\s+/g, '_')}`
+        : 'contact_form';
 
     try {
         const sql = getDb();
 
         await sql`
             INSERT INTO leads (full_name, email, budget_range, timeline, project_details, source, status)
-            VALUES (${validData.fullName}, ${validData.email}, ${validData.budgetRange}, ${validData.timeline}, ${validData.projectDetails}, 'contact_form', 'new')
+            VALUES (${validData.fullName}, ${validData.email}, ${validData.budgetRange}, ${validData.timeline}, ${validData.projectDetails}, ${source}, 'new')
         `;
 
         // Send email notification (non-blocking)
@@ -51,6 +56,7 @@ export async function submitContactForm(
             budgetRange: validData.budgetRange,
             timeline: validData.timeline,
             projectDetails: validData.projectDetails,
+            foundVia: validData.foundVia || 'Not given',
         });
 
         return {

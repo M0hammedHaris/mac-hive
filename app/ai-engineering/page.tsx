@@ -106,6 +106,10 @@ const week = [
 
 const faqs = [
     {
+        question: "Can we try it before paying?",
+        answer: "Yes. The base setup is the open-source Claude Code team kit on GitHub (github.com/M0hammedHaris/claude-code-team-kit). Install it on one repository, and book the audit when you want it fitted to your code and your team.",
+    },
+    {
         question: "Do we need to switch AI tools?",
         answer: "No. The setup is built around Claude Code, and most of it (rules, review gates, CI checks, small PRs) also improves work done with Cursor or Copilot.",
     },
@@ -230,6 +234,17 @@ export default function AiEngineeringPage() {
                             Plain files your team owns and can change. No
                             platform to subscribe to, nothing that stops working
                             when the engagement ends.
+                        </p>
+                        <p className="text-lg leading-relaxed text-ink-soft text-pretty">
+                            The base setup is open source. Try the{" "}
+                            <a
+                                href="https://github.com/M0hammedHaris/claude-code-team-kit"
+                                className="font-semibold text-ink underline underline-offset-4"
+                            >
+                                Claude Code team kit on GitHub
+                            </a>
+                            , then book the audit when you want it tuned to your
+                            codebase.
                         </p>
                     </div>
                     <dl className="border-t border-ink lg:col-span-7">
